@@ -1,11 +1,11 @@
 # Omni Sampler
 
-A multi-format sampler instrument for the MPC OS standalone hardware (VST2, armv7), by MR HighMan. It loads
+A multi-format sampler instrument for the MPC OS standalone hardware (VST2, armv7 for Gen1 and aarch64 for Gen2), by MR HighMan. It loads
 instruments from Akai, E-mu, Native Instruments, Roland, Ensoniq, Korg and Yamaha samplers, SoundFonts and SFZ, straight from their files or from
 the disk images they shipped on (sampler CDs, floppies, hard disks, CF/ZIP dumps), and plays them through its own
 engine. Nothing is converted on disk.
 
-Requires a modded unit with root access (the installer edits `MPC.settings`). Tested on an MPC Live (Gen1, armv7).
+Requires a modded unit with root access (the installer edits `MPC.settings`). Tested on an MPC Live (Gen1, armv7) and an MPC XL (Gen2, aarch64).
 
 Contact: mrhighmanproductions@gmail.com (bug reports and format requests welcome).
 
@@ -21,11 +21,11 @@ Contact: mrhighmanproductions@gmail.com (bug reports and format requests welcome
 | Roland | S-700 series (S-750 / S-760 / S-770, SP-700, DJ-70) CD-ROM, hard-disk and floppy images: volumes (banks), performances and patches; S-50 / S-550 / S-330 / W-30 floppy images and S-500 "LAND" CD-ROMs; MV-8000 / MV-8800 patches `.MV0` |
 | Reason | NN-XT patches `.sxt`, with their samples as files next to the patch (or in a folder named after it) |
 | Apple Logic | EXS24 / Sampler instruments `.exs` (both byte orders), with their samples (WAV, AIFF, CAF) found by name next to the instrument, around it or in the folders below it; consolidated instruments (one sample file for all zones) included |
-| Ensoniq | EPS / EPS-16+ / ASR-10 / ASR-88 instruments `.efe`, and their disks: raw floppy and hard-disk images (`.img`), Giebler `.gkh`, `.eda`, `.ede`, HFE floppies |
-| Korg | Trinity / Triton / Karma multisamples `.kmp` with their `.ksf` samples (8 and 16 bit), single samples `.ksf`, load scripts `.ksc`; TRITON content dumps (the ROM and EXB-PCM banks as FLAC + JSON cards): `programs/manifest.csv` shows as the folder **TRITON by Category** (the programs in the TRITON's 16 categories), `multisamples/manifest.csv` lists the multisamples; TRINITY program banks `.pcg` (KORG Collection TRINITY): the programs that play the TFD sample disks, by category; M1 / M1R / M1EX SysEx `.syx` (programs, combinations, drum kits), played from the M1's sample ROM dumps or Korg's M1 sample disk |
+| Ensoniq | EPS / EPS-16+ / ASR-10 / ASR-88 instruments `.efe`, and their disks: raw floppy and hard-disk images (`.img`), Giebler `.gkh`, `.eda`, `.ede`, HFE floppies; SD-1 / VFX-SD SysEx programs `.syx`, played from the SD-1's wave ROM dumps |
+| Korg | Trinity / Triton / Karma multisamples `.kmp` with their `.ksf` samples (8 and 16 bit), single samples `.ksf`, load scripts `.ksc`; TRITON content dumps (the ROM and EXB-PCM banks as FLAC + JSON cards): `programs/manifest.csv` shows as the folder **TRITON by Category** (the programs in the TRITON's 16 categories), `multisamples/manifest.csv` lists the multisamples; TRINITY program banks `.pcg` (KORG Collection TRINITY): the programs that play the TFD sample disks, by category; M1 / M1R / M1EX SysEx `.syx` (programs, combinations, drum kits), played from the M1's sample ROM dumps or Korg's M1 sample disk; Wavestation / EX / A/D / SR SysEx `.syx` (performances, patches), played from the Wavestation EX ROM dumps |
 | Yamaha | Motif XS `.X0A .X0W .X0V`, Motif XF `.X3A .X3W .X3V`, MOXF `.X6A .X6W .X6V`, Montage `.X7U .X7L .X7A`, Montage M `.Y2L .Y2U`, MODX `.X8U .X8L .X8A` libraries: waveforms, and Montage / MODX performances; Motif ES waveforms `.W7A` + `.W8A` |
 | Open formats | SoundFont 2 `.sf2`, SFZ `.sfz`; samples in WAV (PCM, float, ADPCM, RF64), AIFF/AIFC, CAF (linear PCM), FLAC, Ogg Vorbis |
-| Synth waves | single-cycle waveforms (a WAV of 256, 512, 600, 1024, 2048 or 4096 frames) and wavetables (WAV with a Serum `clm ` or Surge `srge` chunk) |
+| Synth waves | single-cycle waveforms (a WAV of 256, 512, 600, 1024, 2048 or 4096 frames) and wavetables (Serum / Surge / WaveEdit WAVs, Surge and Bitwig `.wt`) |
 | Disk images | ISO 9660 (Joliet, Rock Ridge; `.iso`, raw `.bin`), CUE sheets (`.cue` + its `.bin` files: a data CD opens as its file system, CD audio tracks as `Track NN.wav`; a renamed `.bin` is found by the `.cue`'s name), FAT12/16/32 (floppies, partitioned cards and ZIP disks), Akai and E-mu sampler file systems, HFE and IMD floppy images, Nero `.nrg` CD images. Images open like folders, also nested (an Akai CD image on a FAT card) |
 
 MV-8000 / MV-8800 patches (`.MV0`) load straight from the file, samples and all, stereo samples included. Drum kits
@@ -112,6 +112,29 @@ only the global data (the drum kits, `ORIGGLOB.SYX`) lends its kits to the progr
 (`ORIGPROG.SYX`), and says so when opened itself; sequencer data (function 48, songs) has no sounds and says so. Files
 with a Mac header before the SysEx (MacBinary) read too. SAVE TO LIBRARY files a sound in `Extracted/Korg M1/<file name>/`.
 
+Korg Wavestation SysEx banks (`.syx`, from a Wavestation, EX, A/D or SR: the banks of the Wavestation Patch Archive,
+the SR's ROM sounds moved into RAM banks, factory banks) list their performances (`Pf00`-`Pf49`) and patches
+(`Pt00`-`Pt34`) as presets (1.8). An all-data dump (RAM1 and RAM2 in one message, as on MSP's sound disks) lists
+`Pf00`-`Pf99` and `Pt00`-`Pt69`, its performances playing the patches of both banks. The sound comes from the Wavestation EX expansion ROM: dumps of its four EPROMs,
+`ws3p7.bin`, `ws3p8.bin`, `ws3p9.bin`, `ws4p0.bin` (512 KB each, MAME's korgwsex set), unzipped into one folder beside
+the banks or in the Plugin Library. The ROM carries its own wave table (88 multisampled waves: pianos, basses, strings,
+drum kit ...), so no OS chips are needed; its 30 single-cycle VS waves (VS126-VS155) play too, each as six
+band-limited copies across the keyboard. The Wavestation's own 365 waves are in ROMs not read (the original's wave ROMs
+were never dumped publicly; the SR's chip 814 is the EX data again): sounds that use them, about three in four, say so. A patch brings its 1, 2 or 4 oscillators (wave, coarse and fine tune,
+level, amp envelope), mixed as the joystick's start point sets; a wave sequence plays its first wave. A performance
+layers its parts (patch, level, key and velocity range, transpose, detune); patches from another bank come from the
+file of that bank beside it (factory RAM1 + RAM2). Filters, LFOs, the vector envelope and effects are not read.
+
+Ensoniq SD-1 / VFX-SD SysEx files (`.syx`: one program, or a bank of 60, as the SD-1 sends them) list their programs as
+presets (1.8.1). They play from the SD-1's own waves: dumps of its wave chips `u34.bin`, `u35.bin`, `u36.bin` (512 KB
+each; the VFX's `u14`-`u16` and the VFX-SD's `u57`/`u58`/`u60` are the same data), `u37.bin`, `u38.bin` (1 MB each, the
+SD-1's extra waves: drums, pianos, violin ...), and its OS, `sd1_410_hi.bin` + `sd1_410_lo.bin` (or 4.02, or 3.00),
+which holds the table of where each wave and its keyboard zones are (MAME's sd132 set): all in one folder beside the
+banks or in the Plugin Library. A program brings the voices its first patch select plays (up to six), each with its
+wave's keyboard zones, transpose and fine tune, volume, pan, key zone, velocity threshold and amplitude envelope
+(Env3); transwaves play as wavetables, WT POSITION moving through them. Filters, Env1/Env2, LFOs, the wave start index
+and effects are not read, nor the drum-map waves (a few programs say so).
+
 Yamaha libraries (YSFC: Motif XS / XF, MOXF, Montage, Montage M, MODX) list their performances or voices as presets,
 each element or part a layer with its key and velocity range, tuning, pan, filter and amplitude envelope. Parts that use
 the keyboard's own preset waveforms are not in the library, so they are left out and the plugin says how many. Motif
@@ -148,13 +171,19 @@ floppies, IMD. Reports and sample files welcome.
 
 ## Single cycles and wavetables
 
-A WAV that is one cycle of a waveform (256-4096 frames, no loop) loads as an oscillator: it loops the cycle at each key's
+A WAV that is one cycle of a waveform (256-4096 frames, no loop or a loop over the whole file) loads as an oscillator: it loops the cycle at each key's
 pitch, split by octaves into band-limited copies (the harmonics a key's pitch would fold back above half the sample rate
 are removed), so high notes stay clean. It gets a synth envelope (attack 3 ms, decay 1 s, sustain full, release 0.25 s)
 for the PLAY page's ADSR faders to shape, and everything else (filter, drive, LFOs, the MOD matrix, layers, patches)
-works as for any instrument. A wavetable (a WAV whose Serum `clm ` or Surge `srge` chunk gives its cycle length) plays
+works as for any instrument. A wavetable plays
 its cycles with **WT POSITION** (SETUP, a Q-Link) crossfading between them; **WT Position** is also a MOD matrix
 destination, so an LFO, the envelope, velocity or the mod wheel can sweep it. SAVE TO LIBRARY and SAVE PATCH keep it.
+
+Wavetables it recognises: a Surge / Bitwig `.wt` file; a WAV whose Serum `clm ` or Surge `srge` chunk gives its cycle
+length; a WAV with no such chunk, when a `Folderinfo.txt` beside it starts with the cycle length (`[2048]`, as some Serum
+packs ship); else a mono WAV, with no loop, whose 256-4096-frame cycles visibly join up or follow on from each other; else
+WaveEdit's 64 cycles of 256 frames (16,384 16-bit frames). Tables made of unrelated noise-like frames can only be found
+the first and last ways.
 
 ## Pages
 
@@ -282,7 +311,8 @@ vibrato on every voice costs about twice as much per voice; lower Polyphony on S
 
 ## Install
 
-Download `Omni-Sampler-<version>-mpc-armv7.zip` from [Releases](../../releases) and install it with the
+Download `Omni-Sampler-<version>-mpc-armv7.zip` (Gen1) or `Omni-Sampler-<version>-mpc-aarch64.zip` (Gen2) from
+[Releases](../../releases) and install it with the
 [MPC plugin installer](https://github.com/sd88me/mpc-vst-plugins), or unzip it, copy the folder to the MPC and run
 `sh install.sh` as root (it stops MPC, backs up `MPC.settings`, installs and restarts MPC). The zip's `INSTALL.md`
 has the full steps, including a manual install. `uninstall.sh` removes it again.
@@ -297,11 +327,17 @@ current installer needs; older zips used `/sdcard/vst` and the installer refuses
 The build uses the VST2 wrapper and skin tools of [mpc-vst-plugins](https://github.com/sd88me/mpc-vst-plugins):
 check that out next to this repo and point `MPC_VST` at it.
 
+The skin uses two layout features that upstream's skin tools don't have: `option` buttons (the slot, PLAY / MUTE,
+preview, auto-extract and filter-type buttons) and knob `width=`. Built with upstream's `tools/shadow_skin.py` those
+buttons are silently left out and the LAYERS knobs cover the PLAY / MUTE row, so the 1.8.1 release zips take their skin
+from [B0ss-M/mpc-vst-plugins](https://github.com/B0ss-M/mpc-vst-plugins)'s skin tools (with the browser's `wheel` field
+added) and the plugin, `params.h` and wrapper from upstream `adc48a3`. Both number the parameters the same way.
+
 ```
 git clone https://github.com/sd88me/mpc-vst-plugins
 export MPC_VST=$PWD/mpc-vst-plugins
 python3 design.py                       # params.json, layout.conf, skin.css, art/ (the skin design)
-./build.sh                              # build/omni_sampler.so (armhf), build/skin/, pluginlist-entry.xml
+./build.sh                              # build/omni_sampler.so (armhf), build/aarch64/omni_sampler.so, build/skin/, pluginlist-entry.xml
 "$MPC_VST/tools/test_port.sh" vst.json  # x86 host test (ASan)
 tests/build_x86.sh                      # build/x86/probe, test_engine, test_patch (ASan; --fast for -O2)
 build/x86/probe <file|image/path>       # list / dump what a reader makes of a file
@@ -309,7 +345,8 @@ build/x86/test_engine <file> [preset] [notes]  # load, play, browse, save/restor
 build/x86/test_patch <file> <image/preset> <file>  # save a 3-slot patch, reopen it; project settings, mono pads
 ```
 
-Without Docker, `build.sh` needs `arm-linux-gnueabihf-g++-12` and a Python with Playwright (`HTML_ART_PYTHON`).
+Without Docker, `build.sh` needs `arm-linux-gnueabihf-g++-12` and a Python with Playwright (`HTML_ART_PYTHON`), and builds
+the armv7 plugin only; the Gen2 (aarch64) build comes from the Docker path (`vst.json` `targets`).
 A release zip is made with upstream's current `tools/release.py` (see its `docs/RELEASING.md`), which makes the portable
 layout; `omni-sampler/` is the user's data, so pass it as `--user-data`:
 
@@ -318,7 +355,11 @@ python3 $MPC_VST/tools/release.py --so build/omni_sampler.so --skin "build/skin/
   --entry build/pluginlist-entry.xml --version X.Y.Z --id omni-sampler --repo B0ss-M/MrHighMan \
   --license LGPL-3.0-or-later --extra build/licenses:licenses --user-data omni-sampler --bench build/bench.json -o dist
 ```
- The PLAY page design is drawn
+
+Run it again with `--so build/aarch64/omni_sampler.so` (and without `--bench`) for the Gen2 zip,
+`Omni-Sampler-<version>-mpc-aarch64.zip`; both zips go on the same release.
+
+The PLAY page design is drawn
 by `design.py` at MPC's 1280 x 628 plugin area. The title font is Michroma (OFL, `fonts/`).
 
 ## License
