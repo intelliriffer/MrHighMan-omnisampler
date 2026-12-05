@@ -1,5 +1,17 @@
 [
  {
+  "version": "2.3.1",
+  "device": "Akai MPC Live II (Hakai)",
+  "firmware": "MPC OS 3.9.1.2",
+  "date": "2026-11-25"
+ },
+ {
+  "version": "2.3.1",
+  "device": "Akai MPC Live III (Gen2)",
+  "firmware": "MPC OS 3.10.1.12",
+  "date": "2026-11-25"
+ },
+ {
   "version": "1.7.3",
   "device": "Akai MPC Live II",
   "firmware": "MPC OS 3.9.1",
@@ -10,5 +22,11 @@
   "device": "Akai MPC XL (Gen2)",
   "firmware": "MPC OS 3.9.1",
   "date": "2026-10-29"
+ },
+ {
+  "version": "1.8.2",
+  "device": "Akai MPC Live II",
+  "firmware": "MPC OS 3.9.1",
+  "date": "2026-10-22"
  }
 ]
